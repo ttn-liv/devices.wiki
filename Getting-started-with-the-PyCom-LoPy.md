@@ -41,6 +41,7 @@ Next register a device, give it a name, and make sure that you enter the device 
 To obtain the device EUI for your LoPy run up PyMakr or another serial terminal tool and enter.
 
 `import binascii`
+
 `binascii.hexlify(network.LoRa().mac())`
 
 The value that gives you is the value you need to enter for the device EUI when you register the device.
