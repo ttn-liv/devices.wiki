@@ -56,6 +56,11 @@ The beautiful thing about this is that you don't have to care about the specific
 You'll see in the code there are two parameters you need to modify
 
 `app_eui = binascii.unhexlify('AD A4 DA E3 AC 12 67 6B'.replace(' ',''))`
+
 `app_key = binascii.unhexlify('11 B0 28 2A 18 9B 75 B0 B4 D2 D8 C7 FA 38 54 8B'.replace(' ',''))`
 
+Replace these with the application EUI and application key from the overview page of your registered device.
 
+# Running it up
+
+Next run up the code and you should see that it successfully joins the LoRa network and publishes a message! You can see activations and upstream messaging on the "data" tab of your application
