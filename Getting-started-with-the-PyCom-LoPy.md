@@ -26,7 +26,7 @@ Take a look at the [Getting Started](https://docs.pycom.io/pycom_esp32/pycom_esp
 
 With your LoPy firmware updated, and with it connected to your PC via the USB serial cable, you can get started with MicroPython and run a few simple tests.
 
-A good place to start is with this [example](https://docs.pycom.io/pycom_esp32/pycom_esp32/tutorial/includes/led.html)which flashes the on board LED in different colours.
+A good place to start is with this [example](https://docs.pycom.io/pycom_esp32/pycom_esp32/tutorial/includes/led.html) which flashes the on board LED in different colours.
 
 It's worth installing [PyMakr](https://www.pycom.io/pymakr/) IDE which simplifies running your MicroPython code on the LoPy.
 
