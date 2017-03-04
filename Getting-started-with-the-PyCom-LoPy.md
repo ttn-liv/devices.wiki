@@ -61,6 +61,22 @@ You'll see in the code there are two parameters you need to modify
 
 Replace these with the application EUI and application key from the overview page of your registered device.
 
-# Running it up
-
 Next run up the code and you should see that it successfully joins the LoRa network and publishes a message! You can see activations and upstream messaging on the "data" tab of your application
+
+# Subscribing to Messages with MQtt
+
+Over at [DoES Liverpool](https://doesliverpool.com/) we love [MQtt](http://mqtt.org/) and in particular using MQtt with [node-red](https://nodered.org/). So lets get ourselves setup to subscribe via MQtt to messages that our LoPy is publishing to TTN.
+
+Assuming that you are running some flavour of Linux, install the appropriate mosquitto-clients package for your distribution.
+
+This [page](https://www.thethingsnetwork.org/docs/applications/mqtt/api.html) over at TTN gives an overview of how to get going.
+
+This is the magic incantation to subscribe
+
+`mosquitto_sub -h <Region>.thethings.network:1883 -d -t 'my-app-id/devices/my-dev-id/up'`
+
+Note that my-app-id is the name of your application and my-dev-id is the name of your registered device. Alternatively you can use the MQQtt wildcard '+' character e.g.
+
+`mosquitto_sub -h <Region>.thethings.network:1883 -d -t 'my-app-id/devices/+/up'`
+
+With this running, whenever your device publishes a message you'll see it appear in your subscription!
