@@ -20,4 +20,43 @@ LoRa is a sub-GHz radio technology based on Direct Sequence Spread Spectrum ([DS
 
 LoPy firmware is built for the appropriate frequency in your location, which is why the firmware updater asks you for your location. As this is the TTN-Liv Wiki we're focussed on the EU and thus 868MHz.
 
-Take a look at the [Getting Started](https://docs.pycom.io/pycom_esp32/pycom_esp32/getstarted.html#firmware-upgrades)guide over at PyCom for details on how to upgrade the firmware.
+Take a look at the [Getting Started](https://docs.pycom.io/pycom_esp32/pycom_esp32/getstarted.html#firmware-upgrades) guide over at PyCom for details on how to upgrade the firmware.
+
+# Simple MicroPython tests
+
+With your LoPy firmware updated, and with it connected to your PC via the USB serial cable, you can get started with MicroPython and run a few simple tests.
+
+A good place to start is with this [example](https://docs.pycom.io/pycom_esp32/pycom_esp32/tutorial/includes/led.html)which flashes the on board LED in different colours.
+
+It's worth installing [PyMakr](https://www.pycom.io/pymakr/) IDE which simplifies running your MicroPython code on the LoPy.
+
+# Setting up your Things Network account
+
+Next head over to The Things Network [here](https://www.thethingsnetwork.org/) and, if you haven't already got one, set up an account for yourself.
+
+Once logged in, head to "console" (link in the top right) and "applications". Then add an application. Give it a name and a description. You'll see an "App Key" in the overview for your application. Take note of this.
+
+Next register a device, give it a name, and make sure that you enter the device EUI correctly. With an incorrect device EUI you won't be able to connect...
+
+To obtain the device EUI for your LoPy run up PyMakr or another serial terminal tool and enter.
+
+`import binascii`
+`binascii.hexlify(network.LoRa().mac())`
+
+The value that gives you is the value you need to enter for the device EUI when you register the device.
+
+# Running the OTAA LoRa Example code
+
+The code in the git repo [here](https://github.com/ttn-liv/devices) is based on the PyCom example code [here](https://docs.pycom.io/pycom_esp32/pycom_esp32/tutorial/includes/lora-otaa.html)
+
+This shows how to make use of the OTAA join method to connect to a TTN LoRaWAN gateway. 
+
+The beautiful thing about this is that you don't have to care about the specifics of the gateway you are connecting to. You only care about the application you are connecting to, and wherever you place your LoRa IoT device it will connect to available gateways and "just work" (as long as you're operating on the appropriate frequency).
+
+You'll see in the code there are two parameters you need to modify
+
+``
+app_eui = binascii.unhexlify('AD A4 DA E3 AC 12 67 6B'.replace(' ',''))
+app_key = binascii.unhexlify('11 B0 28 2A 18 9B 75 B0 B4 D2 D8 C7 FA 38 54 8B'.replace(' ',''))
+``
+
