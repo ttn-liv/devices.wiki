@@ -14,6 +14,8 @@ This [page](https://www.thethingsnetwork.org/docs/devices/lopy/) over at The Thi
 
 Whilst there are a various pages out there telling you to connect up your antenna it's harder to find the details on where exactly you have to connect it (!). There are two connectors on the LoPy and the LoRa antenna connector is beside the RGB LED and the button. The other connector is for the WiFi antenna.
 
+![LoPy Antennae](https://cloud.githubusercontent.com/assets/1386719/25768522/7c0f424c-31fd-11e7-95df-40d840b52910.png)
+
 # Upgrading the Firmware
 
 LoRa is a sub-GHz radio technology based on Direct Sequence Spread Spectrum ([DSSS](http://www.semtech.com/images/datasheet/an1200.22.pdf)). It operates on different frequencies in different parts of the world. In the UK we're predominantly on 868MHz for The Things Network although other frequencies such as 433MHz may be supported in the future. For TTN road map see [here](https://www.thethingsnetwork.org/wiki/LoRaWAN/Frequencies).
