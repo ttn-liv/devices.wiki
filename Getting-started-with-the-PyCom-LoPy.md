@@ -83,3 +83,7 @@ Note that my-app-id is the name of your application and my-dev-id is the name of
 `mosquitto_sub -h <Region>.thethings.network:1883 -d -t 'my-app-id/devices/+/up'`
 
 With this running, whenever your device publishes a message you'll see it appear in your subscription!
+
+# References
+
+For some general background on IoT, ESP8266 & Arduino see [here](https://www.toptal.com/arduino/esp8266-arduino-tutorial-alexa-hack)
